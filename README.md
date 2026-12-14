@@ -9,6 +9,9 @@ cuts and craft/
 |-- index.html   # Complete website: HTML, CSS, JavaScript and embedded photos
 |-- README.md    # Project overview and usage
 |-- .gitignore   # Ignore rules for generated files and local tooling
+|-- .github/
+|   `-- workflows/
+|       `-- deploy.yml  # Publish the static site to GitHub Pages
 `-- LICENSE      # Repository license
 ```
 
@@ -73,6 +76,20 @@ py -m http.server 8000
 ```
 
 Then visit <http://localhost:8000>.
+
+## Deploy with GitHub Pages
+
+This is a plain static HTML site, so it does not need Vite, Node.js, or an npm build. The GitHub Actions workflow copies `index.html` into a Pages artifact and deploys it whenever a commit is pushed to `main`. You can also start a deployment manually from the repository's **Actions** tab.
+
+To enable deployment:
+
+1. Open the repository's **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Push a commit to `main` or run **Deploy salon website to GitHub Pages** from the **Actions** tab.
+
+After the first successful deployment, the site will be available at:
+
+<https://dipeshgirase12-ai.github.io/cuts-and-craft-salon/>
 
 ## Updating salon details
 
